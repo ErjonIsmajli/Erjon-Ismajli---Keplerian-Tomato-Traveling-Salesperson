@@ -104,9 +104,3 @@ def test_plane_change_matrix(easy):
     assert np.all(dv >= 0.0) and np.all(dv <= 2.0 * easy.v_circ()[:, None] + 1e-9)
     # a pure plane change of 0.175 rad at 572 m/s costs about 100 m/s
     assert easy.max_plane_change(100.0, 572.0) == pytest.approx(0.1752, abs=1e-3)
-
-
-def test_h_z_sign(easy):
-    s = easy.h_z_sign()
-    assert set(s.tolist()) <= {-1, 1}
-    assert np.all(s[easy.inc < 1.0] == 1) and np.all(s[easy.inc > 2.0] == -1)

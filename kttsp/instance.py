@@ -69,10 +69,6 @@ class Instance:
         si, ci = np.sin(self.inc), np.cos(self.inc)
         return np.stack([np.sin(self.raan) * si, -np.cos(self.raan) * si, ci], axis=1)
 
-    def h_z_sign(self) -> np.ndarray:
-        """+1 for orbits that are prograde as seen from +z, -1 for retrograde ones."""
-        return np.where(np.cos(self.inc) >= 0.0, 1, -1)
-
     def relative_inclination_matrix(self) -> np.ndarray:
         """Angle between the orbital planes of every pair of tomatoes [rad], (N, N)."""
         h = self.orbit_normals()

@@ -12,6 +12,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from .constants import DAY2SEC
 from .transfer import leg_dv, leg_dv_batch
 
 
@@ -90,7 +91,7 @@ class LegSearcher:
         """Period [days] of the orbit the cheap transfers roughly follow: the departing orbit for
         transfers inside a group, the Hohmann-like ellipse between the two radii otherwise."""
         a_t = 0.5 * (self.eph.a[i] + self.eph.a[j])
-        return float(2.0 * np.pi * np.sqrt(a_t ** 3 / self.eph.mu) / 86400.0)
+        return float(2.0 * np.pi * np.sqrt(a_t ** 3 / self.eph.mu) / DAY2SEC)
 
     def _revs_for(self, tof_lo: float, tof_hi: float, T_t: float):
         """Revolution counts worth solving for times of flight in [tof_lo, tof_hi]."""

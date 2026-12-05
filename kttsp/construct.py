@@ -14,6 +14,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from .constants import DAY2SEC
 from .evaluator import evaluate
 from .kepler import Ephemeris
 from .leg_search import LegSearcher, SearchSettings
@@ -135,7 +136,7 @@ class GreedyBuilder:
         budget = dv_limit - self.searcher.s.dv_margin - self.plane_dv[i, cands]
         phase_i = eph.phase(i, t_now)
         phase_c = eph.phase(cands, t_now)
-        drift = (eph.n[cands] - eph.n[i]) * 86400.0          # relative phase drift [rad/day]
+        drift = (eph.n[cands] - eph.n[i]) * DAY2SEC          # relative phase drift [rad/day]
         est = np.full(cands.shape, np.inf)
         for N in range(0, 21):
             dtheta = np.mod(phase_c - phase_i + drift * N * T, 2.0 * np.pi)

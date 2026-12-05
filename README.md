@@ -245,7 +245,7 @@ into the time budget, so re-running the commands does not give exactly the same 
 
 ## 5. Verification
 
-* `pytest` (84 tests, about two minutes): file parsing and validation, propagation (energy, period,
+* `pytest` (83 tests, about two minutes): file parsing and validation, propagation (energy, period,
   element round trips, negative inclinations), Lambert (every returned arc really lands on the target when
   propagated; scalar and vectorised versions agree; the circular-orbit and pure-plane-change cases have the known
   costs), the evaluator rules and malformed inputs, an end-to-end construction + improvement on a synthetic

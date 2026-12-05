@@ -307,7 +307,8 @@ def lambert_batch(r1, r2, tof, mu: float, cw=False, max_revs: int = 20, revs=Non
         x0 = np.where(
             branch_side[None, :] == 0,
             x0_direct,
-            np.where(branch_side[None, :] < 0, (tmp_left - 1.0) / (tmp_left + 1.0), (tmp_right - 1.0) / (tmp_right + 1.0)),
+            np.where(branch_side[None, :] < 0, (tmp_left - 1.0) / (tmp_left + 1.0),
+                     (tmp_right - 1.0) / (tmp_right + 1.0)),
         )
         eps = np.where(branch_side[None, :] == 0, 1e-5, 1e-8)
         valid = (Nb <= Nmax[:, None]) & ~invalid[:, None]

@@ -10,10 +10,12 @@ from __future__ import annotations
 
 import math
 import time
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, replace
 
 import numpy as np
 
+from .kepler import Ephemeris
 from .leg_search import Leg, LegSearcher, SearchSettings
 from .solution import Solution
 from .transfer import leg_dv
@@ -166,6 +168,8 @@ def spend_spare_exceptions(tour: Tour, dec: Decoder, n_try: int = 12, min_gain: 
 # ---------------------------------------------------------------------------------------------
 
 class Annealer:
+    """Random moves on the visiting order (inside one altitude group) and their acceptance test."""
+
     def __init__(self, instance, dec: Decoder, rng: np.random.Generator, window: int = 5,
                  coarse_dec: Decoder | None = None, focus: float = 0.5, n_focus: int = 10):
         self.inst = instance
@@ -343,7 +347,6 @@ def local_search(tour: Tour, dec: Decoder, time_budget: float, seed: int = 0, wi
 def _chain_worker(args):
     """One annealing chain in a worker process; returns the best tour as a Solution."""
     instance, solution, time_budget, seed, window, settings = args
-    from .kepler import Ephemeris
     eph = Ephemeris(instance)
     dec = Decoder(instance, eph, LegSearcher(eph, instance, settings))
     tour = local_search(Tour.from_solution(solution), dec, time_budget, seed=seed, window=window,
@@ -354,7 +357,6 @@ def _chain_worker(args):
 def parallel_local_search(tour: Tour, instance, time_budget: float, chains: int, seed: int, window: int,
                           log=print, settings: SearchSettings | None = None) -> Tour:
     """Independent annealing chains with different seeds in separate processes; the best wins."""
-    from concurrent.futures import ProcessPoolExecutor
     base = tour.to_solution(instance)
     settings = settings or SearchSettings()
     jobs = [(instance, base, time_budget, seed + c, window, settings) for c in range(chains)]
